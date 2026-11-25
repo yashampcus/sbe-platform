@@ -526,6 +526,7 @@ textarea {
     font-family: inherit;
     font-size: 1em;
     resize: vertical;
+    min-height: 140px;
     transition: border-color 0.3s;
     margin-top: 10px;
 }

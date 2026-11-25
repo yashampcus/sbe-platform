@@ -86,9 +86,17 @@ export default function QuestionInput({ question, value, onChange, formData }: Q
       )
     }
 
-    case 'multiple_choice': {
+    case 'multiple_choice':
+    case 'radio':
+    case 'select':
+    case 'checkbox':
+    case 'multi_select': {
       const options = question.options?.options || []
-      if (question.options?.allowMultiple) {
+      const allowMultiple =
+        question.options?.allowMultiple ||
+        question.questionType === 'checkbox' ||
+        question.questionType === 'multi_select'
+      if (allowMultiple) {
         let selected: string[] = []
         try {
           const parsed = JSON.parse(currentValue)
@@ -157,11 +165,12 @@ export default function QuestionInput({ question, value, onChange, formData }: Q
       )
     }
 
-    case 'text':
+    case 'textarea':
+    case 'rich_text':
       return (
         <textarea
           name={questionCode}
-          rows={4}
+          rows={6}
           value={currentValue}
           onChange={onChange as React.ChangeEventHandler<HTMLTextAreaElement>}
           required={isRequired}

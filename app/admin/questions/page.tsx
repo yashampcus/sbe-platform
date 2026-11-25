@@ -451,7 +451,7 @@ export default function QuestionsPage() {
                     <textarea
                       className="w-full rounded-md border border-input bg-white p-2 font-mono text-xs"
                       rows={6}
-                      placeholder='e.g., {"choices":["Yes","No"]}'
+                      placeholder='e.g., {"options":["Yes","No"]}'
                       value={form.options_json}
                       onChange={e => setForm(p => ({ ...p, options_json: e.target.value }))}
                     />
