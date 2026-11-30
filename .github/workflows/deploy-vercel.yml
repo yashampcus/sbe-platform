@@ -1,0 +1,29 @@
+name: Deploy frontend to Vercel
+
+# Deploys the frontend to Vercel production on every push to master,
+# regardless of who authored the commit (Vercel Hobby only auto-deploys
+# commits from the account owner). The API deploys separately via Render.
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERCEL_ORG_ID: team_Y98qMOG3eyhFpMzukXXkRyUZ
+      VERCEL_PROJECT_ID: prj_egMwPQTydIRSKGVMyTu3qZ4Nme3O
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Deploy to Vercel (production)
+        run: npx --yes vercel@65.17.0 --prod --yes --token "${{ secrets.VERCEL_TOKEN }}"
