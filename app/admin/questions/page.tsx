@@ -154,7 +154,16 @@ export default function QuestionsPage() {
         }),
       })
       const data = await res.json()
-      if (!data.success) { setError(data.error || 'Save failed'); return }
+      if (!data.success) {
+        const d = data.details
+        const extra = d
+          ? [d.detail, d.constraint && `constraint: ${d.constraint}`, d.column && `column: ${d.column}`, d.code && `code: ${d.code}`, d.hint && `hint: ${d.hint}`]
+              .filter(Boolean)
+              .join(' | ')
+          : ''
+        setError([data.error || 'Save failed', extra].filter(Boolean).join(' — '))
+        return
+      }
       await loadAll(); closeModal()
     } catch { setError('Network error') } finally { setSaving(false) }
   }

@@ -31,6 +31,38 @@ function blockViewer(res: Response): boolean {
   return false
 }
 
+type DbError = {
+  name?: string
+  message?: string
+  code?: string
+  detail?: string
+  hint?: string
+  constraint?: string
+  table?: string
+  column?: string
+  schema?: string
+  where?: string
+}
+
+function sendDbError(res: Response, err: unknown) {
+  console.error(err)
+  const e = (err ?? {}) as DbError
+  const details = {
+    name: e.name,
+    message: e.message ?? String(err),
+    code: e.code,
+    detail: e.detail,
+    hint: e.hint,
+    constraint: e.constraint,
+    table: e.table,
+    column: e.column,
+    schema: e.schema,
+    where: e.where,
+  }
+  const status = e.code === '23505' ? 409 : e.code === '23514' || e.code === '23503' || e.code === '23502' || e.code === '22P02' ? 400 : 500
+  res.status(status).json({ error: details.message, details })
+}
+
 function toJsonOrNull(val: unknown): string | null {
   if (val === undefined || val === null) return null
   if (typeof val === 'string') return val
@@ -78,8 +110,7 @@ router.get('/', async (req, res) => {
 
     res.json({ success: true, questions: rows })
   } catch (err) {
-    console.error(err)
-    res.status(500).json({ error: 'Internal server error' })
+    sendDbError(res, err)
   }
 })
 
@@ -97,8 +128,7 @@ router.get('/:id', async (req, res) => {
     }
     res.json({ success: true, question })
   } catch (err) {
-    console.error(err)
-    res.status(500).json({ error: 'Internal server error' })
+    sendDbError(res, err)
   }
 })
 
@@ -162,8 +192,7 @@ router.post('/', async (req, res) => {
     `
     res.status(201).json({ success: true, question })
   } catch (err) {
-    console.error(err)
-    res.status(500).json({ error: 'Internal server error' })
+    sendDbError(res, err)
   }
 })
 
@@ -239,8 +268,7 @@ router.patch('/:id', async (req, res) => {
     `
     res.json({ success: true, question })
   } catch (err) {
-    console.error(err)
-    res.status(500).json({ error: 'Internal server error' })
+    sendDbError(res, err)
   }
 })
 
@@ -255,8 +283,7 @@ router.delete('/:id', async (req, res) => {
     }
     res.json({ success: true })
   } catch (err) {
-    console.error(err)
-    res.status(500).json({ error: 'Internal server error' })
+    sendDbError(res, err)
   }
 })
 
