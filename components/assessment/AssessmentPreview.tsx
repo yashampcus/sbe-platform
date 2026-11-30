@@ -86,7 +86,7 @@ export default function AssessmentPreview({
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '10px' }}>
-          <div style={{ flex: 1 }}>
+          <div style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
             <strong style={{ color: level === 0 ? '#667eea' : level === 1 ? '#667eea' : '#48bb78', fontSize: level === 0 ? '1.1em' : '1em' }}>
               {isTopLevel ? `Question ${question.questionNumber}: ` : '↳ '}
               <SafeDescriptionHtml as="span" html={question.questionText || question.question_text || ''} />
@@ -105,9 +105,11 @@ export default function AssessmentPreview({
             </button>
           )}
         </div>
-        <div style={{ padding: '15px', background: 'white', borderRadius: '6px', border: '1px solid #ddd', marginTop: '10px' }}>
-          <strong>Answer:</strong> {displayAnswer}
-        </div>
+        {question.questionType !== 'group' && (
+          <div style={{ padding: '15px', background: 'white', borderRadius: '6px', border: '1px solid #ddd', marginTop: '10px', overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}>
+            <strong>Answer:</strong> {displayAnswer}
+          </div>
+        )}
         {showKids && question.children && (
           <div style={{ marginTop: '14px' }}>
             {question.children.map(child => renderQuestionTree(child, { level: level + 1, topIndex }))}

@@ -378,6 +378,21 @@ body {
 .required {
     color: #e74c3c;
     font-weight: bold;
+    margin-left: 2px;
+}
+
+span.description-html p,
+span.description-html h2,
+span.description-html h3 {
+    display: inline;
+    margin: 0;
+    font-size: inherit;
+}
+
+span.description-html p + p::before,
+span.description-html h2 + p::before,
+span.description-html h3 + p::before {
+    content: ' ';
 }
 
 .scale-options {

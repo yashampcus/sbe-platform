@@ -156,7 +156,7 @@ export default function Assessment() {
       let questionNumber = 1
       cats.forEach(category => {
         ;(category.questions || []).forEach(question => {
-          if (question.questionType !== 'group' && !question.parent_id && !question.parentId) {
+          if (!question.parent_id && !question.parentId) {
             flattenedQuestions.push({
               ...question,
               questionNumber,
@@ -590,7 +590,7 @@ export default function Assessment() {
                   <Button
                     type="button"
                     onClick={handleSaveAndNext}
-                    disabled={!!(currentQuestion.isRequired && !currentAnswer)}
+                    disabled={!!(currentQuestion.isRequired && !isGroup && !currentAnswer)}
                     className="gap-2 bg-gradient-to-r from-[#667eea] to-[#764ba2] text-white shadow-md hover:from-[#5c72d8] hover:to-[#6a4391]"
                   >
                     {isLastQuestion ? (
@@ -637,8 +637,7 @@ export default function Assessment() {
             )}
             <form id="assessmentForm" onSubmit={handleSubmit}>
               {categories.map((category, categoryIndex) => {
-                const mainQuestions = category.questions.filter(q => !q.parentId && !q.parent_id && q.questionType !== 'group')
-                const groupQuestions = category.questions.filter(q => q.questionType === 'group')
+                const topLevelQuestions = category.questions.filter(q => !q.parentId && !q.parent_id)
                 const sectionNumber = categoryIndex + 1
                 return (
                   <section key={category.id} className="form-section">
@@ -646,12 +645,10 @@ export default function Assessment() {
                     {category.description && (
                       <SafeDescriptionHtml html={category.description} style={{ marginBottom: '20px', color: '#666' }} className="category-description" />
                     )}
-                    {mainQuestions.map(question => {
+                    {topLevelQuestions.map(question => {
                       const num = questionNumber++
-                      return renderQuestion(question, num)
-                    })}
-                    {groupQuestions.map(groupQuestion => {
-                      const num = questionNumber++
+                      if (question.questionType !== 'group') return renderQuestion(question, num)
+                      const groupQuestion = question
                       return (
                         <div key={groupQuestion.id} className="question-group">
                           <label className="question-label">

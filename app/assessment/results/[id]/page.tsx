@@ -158,10 +158,10 @@ export default function AssessmentResultsPage() {
                     const answerValue = formatAnswer(answer.answer_value ?? answer.answerValue ?? answer.answer)
                     return (
                       <div key={answer.questionCode || i} style={{ padding: '20px', background: 'white', borderRadius: '10px', border: '1px solid #e0e0e0' }}>
-                        <div style={{ fontSize: '1.1em', fontWeight: '600', color: '#333', marginBottom: '10px' }}>
+                        <div style={{ fontSize: '1.1em', fontWeight: '600', color: '#333', marginBottom: '10px', overflowWrap: 'anywhere' }}>
                           <SafeDescriptionHtml as="span" html={questionText} />
                         </div>
-                        <div style={{ padding: '15px', background: '#f8f9fa', borderRadius: '8px', color: '#333', borderLeft: '4px solid #667eea' }}>
+                        <div style={{ padding: '15px', background: '#f8f9fa', borderRadius: '8px', color: '#333', borderLeft: '4px solid #667eea', overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}>
                           <strong style={{ color: '#667eea' }}>Answer:</strong> {answerValue}
                         </div>
                       </div>
