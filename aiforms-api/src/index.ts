@@ -16,6 +16,7 @@ import assessmentTypesRouter from "./routes/assessmentTypes";
 import questionsRouter from "./routes/questions";
 import assessmentRouter from "./routes/assessment";
 import adminRouter from "./routes/admin";
+import { syncSequences } from "./lib/syncSequences";
 
 const app = express();
 
@@ -65,4 +66,5 @@ app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
 const port = Number(process.env.PORT) || 3001;
 app.listen(port, () => {
   console.log(`aiforms-api listening on :${port}`);
+  syncSequences().catch((err) => console.error("Sequence sync failed:", err));
 });
