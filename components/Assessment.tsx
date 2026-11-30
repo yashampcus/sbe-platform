@@ -655,14 +655,14 @@ export default function Assessment() {
                       return (
                         <div key={groupQuestion.id} className="question-group">
                           <label className="question-label">
-                            {num}. {groupQuestion.questionText}
+                            {num}. <SafeDescriptionHtml as="span" html={groupQuestion.questionText || ''} />
                             {groupQuestion.isRequired && <span className="required">*</span>}
                           </label>
                           {groupQuestion.helpText && <p className="question-help">{groupQuestion.helpText}</p>}
                           <div className="commitment-group">
                             {groupQuestion.children?.map(child => (
                               <div key={child.id} className="commitment-item">
-                                <label>{child.questionText}</label>
+                                <label><SafeDescriptionHtml as="span" html={child.questionText || ''} /></label>
                                 <QuestionInput
                                   question={child}
                                   value={formData.answers[child.questionCode || `q_${child.id}`] || ''}

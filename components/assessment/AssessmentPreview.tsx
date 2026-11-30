@@ -3,6 +3,7 @@ import React from 'react'
 import Link from 'next/link'
 import { useBranding } from '@/contexts/BrandingContext'
 import BrandLogo from '@/components/common/BrandLogo'
+import { SafeDescriptionHtml } from '@/components/common/RichTextEditor'
 
 interface Question {
   questionCode?: string
@@ -88,7 +89,7 @@ export default function AssessmentPreview({
           <div style={{ flex: 1 }}>
             <strong style={{ color: level === 0 ? '#667eea' : level === 1 ? '#667eea' : '#48bb78', fontSize: level === 0 ? '1.1em' : '1em' }}>
               {isTopLevel ? `Question ${question.questionNumber}: ` : '↳ '}
-              {question.questionText || question.question_text}
+              <SafeDescriptionHtml as="span" html={question.questionText || question.question_text || ''} />
             </strong>
             {isTopLevel && question.categoryName && (
               <p style={{ marginTop: '5px', fontSize: '0.9em', color: '#999' }}>Category: {question.categoryName}</p>
